@@ -1,0 +1,116 @@
+{
+  "_meta": {
+    "description": "结构检查规则。标题层级规则、多H1、跳级、空章节、FAQ标题、目录缺失。",
+    "version": "1.0"
+  },
+  "rules": [
+    {
+      "id": "STR001",
+      "name": "multiple_h1",
+      "description": "文档有多个 H1 标题（应有且仅有一个）",
+      "severity": "high",
+      "suggestion": "仅保留首个正文标题，其余附件占位 H1 删除",
+      "fix_method": "manual"
+    },
+    {
+      "id": "STR002",
+      "name": "heading_skip_level",
+      "description": "标题层级跳级（如 H1→H3 跳过 H2）",
+      "severity": "medium",
+      "suggestion": "补充中间层级标题或调整层级",
+      "fix_method": "manual"
+    },
+    {
+      "id": "STR003",
+      "name": "empty_section",
+      "description": "空章节（标题下无内容）",
+      "severity": "low",
+      "suggestion": "补充章节内容或删除空标题",
+      "fix_method": "manual"
+    },
+    {
+      "id": "STR004",
+      "name": "faq_q_as_h1",
+      "description": "FAQ 问题（Q）使用 H1 而非 H2",
+      "severity": "medium",
+      "pattern": "^#\\s*Q[：:].+",
+      "suggestion": "FAQ 的 Q 应使用 H2 而非 H1",
+      "fix_method": "manual"
+    },
+    {
+      "id": "STR005",
+      "name": "no_toc",
+      "description": "文档缺少目录/Content 列表",
+      "severity": "low",
+      "suggestion": "在文档开头添加目录列表",
+      "fix_method": "manual",
+      "min_heading_count": 3
+    },
+    {
+      "id": "STR006",
+      "name": "pseudo_title_page_marker",
+      "description": "伪标题：分页标记（如 '—— 第X页 ——'）",
+      "severity": "medium",
+      "pattern": "^(#{1,6})\\s*——.*——\\s*$",
+      "suggestion": "删除分页残留标记",
+      "fix_method": "delete"
+    },
+    {
+      "id": "STR007",
+      "name": "pseudo_title_page_number",
+      "description": "伪标题：纯页码/页眉残留",
+      "severity": "low",
+      "pattern": "^#\\s*\\d+\\s*$",
+      "suggestion": "删除页码残留",
+      "fix_method": "delete"
+    },
+    {
+      "id": "STR008",
+      "name": "pseudo_title_cont",
+      "description": "伪标题：(cont.) / (continued) / 续 后缀",
+      "severity": "low",
+      "pattern": "(?i)(cont\\.|continued|续)\\s*[)）]\\s*$",
+      "suggestion": "删除分页续标记，内容自然并入所属章节",
+      "fix_method": "delete"
+    },
+    {
+      "id": "STR009",
+      "name": "numbered_paragraph_should_be_h2",
+      "description": "编号段落应为 H2 标题（数字+点开头、短文本、前后为正文）",
+      "severity": "medium",
+      "pattern": "^\\d+\\.\\s+.{1,50}$",
+      "suggestion": "将编号段落转为 H2 标题",
+      "fix_method": "manual",
+      "conditions": {
+        "max_length": 50,
+        "starts_with_number": true,
+        "surrounded_by_paragraph": true
+      }
+    },
+    {
+      "id": "STR010",
+      "name": "bold_paragraph_should_be_heading",
+      "description": "粗体段落应升级为标题（如 **Analog audio** 应为 H2）",
+      "severity": "low",
+      "pattern": "^\\*\\*.+\\*\\*\\s*$",
+      "suggestion": "将粗体段落升级为 H2 标题",
+      "fix_method": "manual"
+    },
+    {
+      "id": "STR011",
+      "name": "ol_split_multiple",
+      "description": "有序列表被拆分为多个独立列表（序号重复从1开始）",
+      "severity": "medium",
+      "suggestion": "合并为连续列表或逐项设置正确 seq",
+      "fix_method": "manual"
+    },
+    {
+      "id": "STR012",
+      "name": "missing_h1",
+      "description": "文档缺少 H1 标题",
+      "severity": "medium",
+      "suggestion": "添加包含模块型号+文章主题的 H1 标题",
+      "fix_method": "manual"
+    }
+  ]
+}

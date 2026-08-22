@@ -1,0 +1,133 @@
+{
+  "_meta": {
+    "description": "脱敏检查规则。模式匹配客户名、手机号、邮箱、密钥密码、IP地址、个人路径、内部代号。",
+    "version": "1.0"
+  },
+  "rules": [
+    {
+      "id": "DES001",
+      "name": "customer_company_name",
+      "category": "customer_name",
+      "patterns": [
+        "huaqin", "华勤", "思普瑞特", "国网", "华夏龙晖", "平升电子", "怪兽"
+      ],
+      "severity": "high",
+      "description": "客户/公司名称暴露",
+      "suggestion": "替换为 [客户名称]",
+      "fix_method": "manual"
+    },
+    {
+      "id": "DES002",
+      "name": "personal_name",
+      "category": "personal_name",
+      "patterns": [
+        "张士宽", "enes_altun"
+      ],
+      "severity": "high",
+      "description": "个人姓名/用户名暴露",
+      "suggestion": "替换为 [姓名]",
+      "fix_method": "manual"
+    },
+    {
+      "id": "DES003",
+      "name": "phone_number",
+      "category": "phone",
+      "patterns": [
+        "(?<!\\d)1[3-9]\\d{9}(?!\\d)"
+      ],
+      "severity": "high",
+      "description": "手机号码",
+      "suggestion": "替换为 [手机号]",
+      "fix_method": "manual"
+    },
+    {
+      "id": "DES004",
+      "name": "email_address",
+      "category": "email",
+      "patterns": [
+        "[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}"
+      ],
+      "severity": "medium",
+      "description": "邮箱地址",
+      "suggestion": "替换为 [邮箱]",
+      "fix_method": "manual"
+    },
+    {
+      "id": "DES005",
+      "name": "api_key_secret",
+      "category": "secret",
+      "patterns": [
+        "(?i)(password|passwd|secret|token|key)\\s*[:=]\\s*\\S{8,}",
+        "DeviceSecret\\s*[=:]\\s*\\S{8,}",
+        "Password:\\s*[A-Za-z0-9+/=]{6,}"
+      ],
+      "severity": "critical",
+      "description": "API密钥/密码/DeviceSecret明文暴露",
+      "suggestion": "替换为 [已脱敏]",
+      "fix_method": "manual"
+    },
+    {
+      "id": "DES006",
+      "name": "ip_address_port",
+      "category": "ip",
+      "patterns": [
+        "(?<!\\d)(?:\\d{1,3}\\.){3}\\d{1,3}(?::\\d{2,5})?(?!\\d)"
+      ],
+      "severity": "high",
+      "description": "服务器IP地址+端口",
+      "suggestion": "替换为 [服务器IP]",
+      "fix_method": "manual",
+      "whitelist": ["127.0.0.1", "0.0.0.0", "255.255.255.255", "localhost"]
+    },
+    {
+      "id": "DES007",
+      "name": "personal_file_path",
+      "category": "path",
+      "patterns": [
+        "/Users/[a-zA-Z0-9_-]+/",
+        "/home/[a-zA-Z0-9_-]+/",
+        "C:\\\\Users\\\\[a-zA-Z0-9_-]+\\\\"
+      ],
+      "severity": "medium",
+      "description": "个人文件路径暴露",
+      "suggestion": "替换为 [用户路径]",
+      "fix_method": "manual"
+    },
+    {
+      "id": "DES008",
+      "name": "internal_project_code",
+      "category": "project_code",
+      "patterns": [
+        "怪兽"
+      ],
+      "severity": "medium",
+      "description": "内部项目代号",
+      "suggestion": "替换为 [项目代号]",
+      "fix_method": "manual"
+    },
+    {
+      "id": "DES009",
+      "name": "device_id",
+      "category": "device_id",
+      "patterns": [
+        "(?<!\\d)\\d{10,12}(?!\\d)"
+      ],
+      "severity": "medium",
+      "description": "设备ID（10-12位纯数字）",
+      "suggestion": "替换为 [设备ID]",
+      "fix_method": "manual"
+    },
+    {
+      "id": "DES010",
+      "name": "server_url",
+      "category": "server_url",
+      "patterns": [
+        "[a-zA-Z0-9.-]+\\.(elastic-cloud|amazonaws|aliyuncs|tencentcloudapi)\\.com"
+      ],
+      "severity": "high",
+      "description": "云服务URL暴露",
+      "suggestion": "替换为 [服务器URL]",
+      "fix_method": "manual"
+    }
+  ]
+}

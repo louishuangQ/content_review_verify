@@ -1,0 +1,339 @@
+{
+  "_meta": {
+    "description": "拼写检查规则表。source=真实标注项提炼，whitelist=上下文白名单（命中不应改）。",
+    "version": "1.0",
+    "total_rules": 30
+  },
+  "rules": [
+    {
+      "id": "SP001",
+      "name": "nema_to_nmea",
+      "wrong": "NEMA",
+      "correct": "NMEA",
+      "category": "spelling",
+      "severity": "high",
+      "description": "NMEA（National Marine Electronics Association）常见拼反",
+      "whitelist": [],
+      "case_sensitive": true
+    },
+    {
+      "id": "SP002",
+      "name": "untill_to_until",
+      "wrong": "untill",
+      "correct": "until",
+      "category": "spelling",
+      "severity": "medium",
+      "description": "until 拼写为 untill",
+      "whitelist": [],
+      "case_sensitive": true
+    },
+    {
+      "id": "SP003",
+      "name": "frmmwork_to_framework",
+      "wrong": "Frmmwork",
+      "correct": "Framework",
+      "category": "spelling",
+      "severity": "high",
+      "description": "Framework 拼写错误",
+      "whitelist": [],
+      "case_sensitive": true
+    },
+    {
+      "id": "SP004",
+      "name": "cmakelist_to_cmakelists",
+      "wrong": "CMakeList",
+      "correct": "CMakeLists",
+      "category": "spelling",
+      "severity": "high",
+      "description": "CMakeLists 漏 s",
+      "whitelist": ["CMakeLists.txt"],
+      "case_sensitive": true
+    },
+    {
+      "id": "SP005",
+      "name": "exampole_to_example",
+      "wrong": "exampole",
+      "correct": "example",
+      "category": "spelling",
+      "severity": "medium",
+      "description": "example 拼写错误",
+      "whitelist": [],
+      "case_sensitive": true
+    },
+    {
+      "id": "SP006",
+      "name": "secue_to_secure",
+      "wrong": "Secue",
+      "correct": "Secure",
+      "category": "spelling",
+      "severity": "high",
+      "description": "Secure 拼写错误",
+      "whitelist": [],
+      "case_sensitive": true
+    },
+    {
+      "id": "SP007",
+      "name": "cretae_to_create",
+      "wrong": "cretae",
+      "correct": "create",
+      "category": "spelling",
+      "severity": "medium",
+      "description": "create 字母颠倒",
+      "whitelist": [],
+      "case_sensitive": true
+    },
+    {
+      "id": "SP008",
+      "name": "attch_to_attach",
+      "wrong": "attch",
+      "correct": "attach",
+      "category": "spelling",
+      "severity": "medium",
+      "description": "attach 漏 a",
+      "whitelist": [],
+      "case_sensitive": true
+    },
+    {
+      "id": "SP009",
+      "name": "ploicy_to_policy",
+      "wrong": "Ploicy",
+      "correct": "Policy",
+      "category": "spelling",
+      "severity": "medium",
+      "description": "Policy 拼写错误",
+      "whitelist": [],
+      "case_sensitive": true
+    },
+    {
+      "id": "SP010",
+      "name": "quetel_to_quectel",
+      "wrong": "Quetel",
+      "correct": "Quectel",
+      "category": "spelling",
+      "severity": "high",
+      "description": "公司名 Quectel 拼写错误",
+      "whitelist": [],
+      "case_sensitive": true
+    },
+    {
+      "id": "SP011",
+      "name": "gnsss_to_gnss",
+      "wrong": "GNSSS",
+      "correct": "GNSS",
+      "category": "spelling",
+      "severity": "high",
+      "description": "GNSS 多一个 S",
+      "whitelist": [],
+      "case_sensitive": true
+    },
+    {
+      "id": "SP012",
+      "name": "woakup_in_to_wakeup_in",
+      "wrong": "woakup_in",
+      "correct": "wakeup_in",
+      "category": "spelling",
+      "severity": "high",
+      "description": "引脚名 wakeup_in 拼写错误",
+      "whitelist": [],
+      "case_sensitive": true
+    },
+    {
+      "id": "SP013",
+      "name": "cankao_typo",
+      "wrong": "参靠",
+      "correct": "参考",
+      "category": "spelling",
+      "severity": "medium",
+      "description": "中文错别字：参考→参靠",
+      "whitelist": [],
+      "case_sensitive": true
+    },
+    {
+      "id": "SP014",
+      "name": "daoru_typo",
+      "wrong": "导进",
+      "correct": "导入",
+      "category": "spelling",
+      "severity": "medium",
+      "description": "中文错别字：导入→导进",
+      "whitelist": [],
+      "case_sensitive": true
+    },
+    {
+      "id": "SP015",
+      "name": "duanxin_typo",
+      "wrong": "短息",
+      "correct": "短信",
+      "category": "spelling",
+      "severity": "medium",
+      "description": "中文错别字：短信→短息",
+      "whitelist": [],
+      "case_sensitive": true
+    },
+    {
+      "id": "SP016",
+      "name": "denglu_login_usage",
+      "wrong": "登陆",
+      "correct": "登录",
+      "category": "spelling",
+      "severity": "low",
+      "description": "中文用词：登陆→登录（计算机语境）",
+      "whitelist": [],
+      "case_sensitive": true
+    },
+    {
+      "id": "SP017",
+      "name": "mtd_to_mdt",
+      "wrong": "MTD",
+      "correct": "MDT",
+      "category": "spelling",
+      "severity": "medium",
+      "description": "术语统一：MTD→MDT（避免与新概念混淆）",
+      "whitelist": ["MTD partition", "mtd", "/dev/mtd"],
+      "case_sensitive": true
+    },
+    {
+      "id": "SP018",
+      "name": "which_including",
+      "wrong": "which including",
+      "correct": "which includes",
+      "category": "grammar",
+      "severity": "medium",
+      "description": "主谓一致：which including→which includes",
+      "whitelist": [],
+      "case_sensitive": true
+    },
+    {
+      "id": "SP019",
+      "name": "not_try_chinglish",
+      "wrong": "not try",
+      "correct": "do not use",
+      "category": "chinese_english",
+      "severity": "medium",
+      "description": "中式英语：not try→do not use",
+      "whitelist": [],
+      "case_sensitive": true
+    },
+    {
+      "id": "SP020",
+      "name": "here_we_recommend_you_use",
+      "wrong": "Here we recommend you use",
+      "correct": "We recommend using",
+      "category": "chinese_english",
+      "severity": "low",
+      "description": "中式英语：冗余表达",
+      "whitelist": [],
+      "case_sensitive": true
+    },
+    {
+      "id": "SP021",
+      "name": "is_based_on",
+      "wrong": "is based Qualcomm",
+      "correct": "is based on Qualcomm",
+      "category": "grammar",
+      "severity": "high",
+      "description": "缺介词：is based Qualcomm→is based on Qualcomm",
+      "whitelist": [],
+      "case_sensitive": true
+    },
+    {
+      "id": "SP022",
+      "name": "model_case_9x07",
+      "wrong": "9x07",
+      "correct": "9X07",
+      "category": "case",
+      "severity": "medium",
+      "description": "型号大小写：9x07→9X07",
+      "whitelist": [],
+      "case_sensitive": true
+    },
+    {
+      "id": "SP023",
+      "name": "voltage_case_1v8",
+      "wrong": "1.8v",
+      "correct": "1.8V",
+      "category": "case",
+      "severity": "low",
+      "description": "电压大小写：1.8v→1.8V",
+      "whitelist": [],
+      "case_sensitive": true
+    },
+    {
+      "id": "SP024",
+      "name": "aws_case",
+      "wrong": "aws",
+      "correct": "AWS",
+      "category": "case",
+      "severity": "medium",
+      "description": "AWS 大小写不一致",
+      "whitelist": ["$aws/things/", "aws-iot", "aws_region", "aws-", "aws_", ".aws"],
+      "case_sensitive": true
+    },
+    {
+      "id": "SP025",
+      "name": "ok_case",
+      "wrong": "ok",
+      "correct": "OK",
+      "category": "case",
+      "severity": "low",
+      "description": "OK 大小写",
+      "whitelist": ["ok\"", "ok)", "ok.", "ok,", "ok\n", "cookie", "token", "book"],
+      "case_sensitive": true
+    },
+    {
+      "id": "SP026",
+      "name": "cfun_case",
+      "wrong": "cfun",
+      "correct": "CFUN",
+      "category": "case",
+      "severity": "medium",
+      "description": "AT 命令大小写：cfun→CFUN",
+      "whitelist": ["cfun0", "cfun1", "at+cfun", "AT+cfun", "cfun=", "cfun,"],
+      "case_sensitive": true
+    },
+    {
+      "id": "SP027",
+      "name": "log_colloquial_chinese",
+      "wrong": "吐出的log",
+      "correct": "输出的日志",
+      "category": "chinese_english",
+      "severity": "medium",
+      "description": "口语化表达：吐出的log→输出的日志",
+      "whitelist": [],
+      "case_sensitive": true
+    },
+    {
+      "id": "SP028",
+      "name": "redundant_wlan_rst",
+      "wrong": "断开WLAN断WLAN_RST",
+      "correct": "断开WLAN_RST",
+      "category": "grammar",
+      "severity": "medium",
+      "description": "衍字：多出'断WLAN'重复",
+      "whitelist": [],
+      "case_sensitive": true
+    },
+    {
+      "id": "SP029",
+      "name": "firmware_name_typo",
+      "wrong": "RO1A02",
+      "correct": "R01A02",
+      "category": "spelling",
+      "severity": "medium",
+      "description": "固件包名疑似拼写错误：RO→R0",
+      "whitelist": [],
+      "case_sensitive": true
+    },
+    {
+      "id": "SP030",
+      "name": "kehu_ce_typo",
+      "wrong": "客户测报错",
+      "correct": "客户侧报错",
+      "category": "spelling",
+      "severity": "low",
+      "description": "中文错别字：测→侧",
+      "whitelist": ["客户测试"],
+      "case_sensitive": true
+    }
+  ]
+}

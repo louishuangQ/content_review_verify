@@ -1,0 +1,114 @@
+{
+  "_meta": {
+    "description": "语法检查规则。简单确定性规则（主谓一致、缺be动词、冗余词、中式英语），复杂句标注需LLM复核。",
+    "version": "1.0"
+  },
+  "rules": [
+    {
+      "id": "GRM001",
+      "name": "missing_be_verb",
+      "patterns": [
+        "is based (?!on )(?=[A-Z])",
+        "are based (?!on )(?=[A-Z])",
+        "which including",
+        "which consist",
+        "This module support(?!=s)",
+        "The module provide(?!=s)"
+      ],
+      "severity": "high",
+      "description": "缺少be动词/介词或主谓不一致",
+      "suggestion": "补充be动词或介词",
+      "fix_method": "replace",
+      "needs_llm_review": false
+    },
+    {
+      "id": "GRM002",
+      "name": "chinese_english",
+      "patterns": [
+        "not try",
+        "Here we recommend you use",
+        "you can try to",
+        "please to note",
+        "it is suggest that",
+        "as we all know"
+      ],
+      "severity": "medium",
+      "description": "中式英语表达",
+      "suggestion": "改写为地道英语表达",
+      "fix_method": "replace",
+      "needs_llm_review": false
+    },
+    {
+      "id": "GRM003",
+      "name": "redundant_expression",
+      "patterns": [
+        "very very",
+        "in order to(?=\\s)",
+        "the reason why is because",
+        "basically,",
+        "actually,",
+        "in fact, actually"
+      ],
+      "severity": "low",
+      "description": "冗余表达",
+      "suggestion": "精简表达",
+      "fix_method": "replace",
+      "needs_llm_review": false
+    },
+    {
+      "id": "GRM004",
+      "name": "missing_subject_chinese",
+      "patterns": [
+        "或者不卡住但是抓取不到任何数据",
+        "选NMEA口即可"
+      ],
+      "severity": "medium",
+      "description": "中文句子缺主语",
+      "suggestion": "补充主语",
+      "fix_method": "manual",
+      "needs_llm_review": true
+    },
+    {
+      "id": "GRM005",
+      "name": "colloquial_chinese",
+      "patterns": [
+        "吐出的log",
+        "搞一下",
+        "弄一下",
+        "试一下看"
+      ],
+      "severity": "medium",
+      "description": "口语化表达，应改书面语",
+      "suggestion": "改为书面正式表达",
+      "fix_method": "replace",
+      "needs_llm_review": false
+    },
+    {
+      "id": "GRM006",
+      "name": "punctuation_spacing",
+      "patterns": [
+        "(?<=[a-zA-Z]),(?=[a-zA-Z])",
+        "(?<=[a-zA-Z]);(?=[a-zA-Z])",
+        "(?<=[a-zA-Z]):(?=[a-zA-Z])"
+      ],
+      "severity": "low",
+      "description": "标点后缺空格（逗号/分号/冒号后）",
+      "suggestion": "标点后补充空格",
+      "fix_method": "replace",
+      "needs_llm_review": false
+    },
+    {
+      "id": "GRM007",
+      "name": "complex_sentence_flag",
+      "patterns": [
+        "if.*then.*else.*if.*then",
+        "由于.*因此.*所以.*导致"
+      ],
+      "severity": "low",
+      "description": "复杂句式，标注需LLM复核",
+      "suggestion": "复杂句式需LLM复核语义正确性",
+      "fix_method": "none",
+      "needs_llm_review": true
+    }
+  ]
+}

@@ -1,0 +1,154 @@
+{
+  "_meta": {
+    "description": "格式检查规则。regex=正则模式，struct_rule=结构化规则。",
+    "version": "1.0"
+  },
+  "regex_rules": [
+    {
+      "id": "FMT001",
+      "name": "html_title_tag",
+      "pattern": "<title>.*?</title>",
+      "severity": "high",
+      "description": "HTML <title> 标签残留",
+      "suggestion": "删除 HTML <title> 标签",
+      "fix_method": "delete"
+    },
+    {
+      "id": "FMT002",
+      "name": "pdf_page_marker",
+      "pattern": "(#{1,6})\\s*——\\s*第\\d+页\\s*——",
+      "severity": "high",
+      "description": "PDF 页码标记残留（如 ### —— 第X页 ——）",
+      "suggestion": "删除 PDF 导入残留的页码标记",
+      "fix_method": "delete"
+    },
+    {
+      "id": "FMT003",
+      "name": "attachment_h1",
+      "pattern": "^#\\s*附件[：:].+\\.(pdf|docx?|xlsx?|zip|rar|7z)",
+      "severity": "high",
+      "description": "附件文件名占位 H1（如 # 附件：xxx.pdf）",
+      "suggestion": "删除附件占位 H1，内容应重组为正文章节",
+      "fix_method": "delete"
+    },
+    {
+      "id": "FMT004",
+      "name": "fullwidth_quote_in_code",
+      "pattern": "(`[^`]*[“”‘’][^`]*`)",
+      "severity": "high",
+      "description": "代码块/行内代码内含全角引号，客户复制即失败",
+      "suggestion": "全角引号替换为半角双引号",
+      "fix_method": "replace"
+    },
+    {
+      "id": "FMT005",
+      "name": "html_entity_amp",
+      "pattern": "&(?!amp;|lt;|gt;|nbsp;|quot;|apos;|#)",
+      "severity": "medium",
+      "description": "HTML 实体 && 残留（如 EC200ACNTA&&YT8521）",
+      "suggestion": "HTML && 替换为文字'与'",
+      "fix_method": "replace"
+    },
+    {
+      "id": "FMT006",
+      "name": "fullwidth_question",
+      "pattern": "[？]",
+      "severity": "low",
+      "description": "全角问号 U+FF1F（英文技术文档应使用半角）",
+      "suggestion": "全角？替换为半角?",
+      "fix_method": "replace",
+      "whitelist_context": ["中文段落"]
+    },
+    {
+      "id": "FMT007",
+      "name": "double_space",
+      "pattern": "(?<=[a-zA-Z0-9,;.])  +(?=[a-zA-Z0-9])",
+      "severity": "low",
+      "description": "连续多个空格",
+      "suggestion": "多余空格缩减为单个",
+      "fix_method": "replace"
+    },
+    {
+      "id": "FMT008",
+      "name": "space_before_period",
+      "pattern": "\\s+\\.",
+      "severity": "low",
+      "description": "句号前多余空格（如 '2 .' 编号残留）",
+      "suggestion": "删除句号前多余空格",
+      "fix_method": "replace"
+    },
+    {
+      "id": "FMT009",
+      "name": "number_prefix_dot_space",
+      "pattern": "(?<=^|\\n)(\\d+)\\.\\s+\\.\\s*",
+      "severity": "low",
+      "description": "编号格式错误（如 '2. .' 多余空格点）",
+      "suggestion": "修正编号格式为 'N.'",
+      "fix_method": "replace"
+    },
+    {
+      "id": "FMT010",
+      "name": "isolated_br_tag",
+      "pattern": "<br\\s*/?>",
+      "severity": "medium",
+      "description": "孤立 <br/> 标签残留",
+      "suggestion": "清理 <br/> 换行标签",
+      "fix_method": "delete"
+    },
+    {
+      "id": "FMT011",
+      "name": "empty_span",
+      "pattern": "<span\\s*>(</span>)",
+      "severity": "low",
+      "description": "空 <span></span> 标签残留",
+      "suggestion": "清理空 span 标签",
+      "fix_method": "delete"
+    },
+    {
+      "id": "FMT012",
+      "name": "at_command_not_codeblock",
+      "pattern": "(?<!`)(AT\\+[A-Z]{2,}[=?])",
+      "severity": "medium",
+      "description": "AT 命令未用代码块包裹（AT+QNVFW 等）",
+      "suggestion": "将 AT 命令包裹为行内代码 `AT+XXX`",
+      "fix_method": "wrap_codeblock"
+    },
+    {
+      "id": "FMT013",
+      "name": "circle_number_residue",
+      "pattern": "(\\d+)\\.\\s*\\.",
+      "severity": "low",
+      "description": "圈号后多余句点（如 1. . 残留）",
+      "suggestion": "删除多余句点",
+      "fix_method": "replace"
+    }
+  ],
+  "struct_rules": [
+    {
+      "id": "FMT_S01",
+      "name": "image_alt_too_long",
+      "description": "图片 alt-text 超长（OCR 垃圾，>80字符）",
+      "severity": "medium",
+      "threshold": 80,
+      "suggestion": "精简图片 alt-text 为简短图注",
+      "fix_method": "manual"
+    },
+    {
+      "id": "FMT_S02",
+      "name": "repeated_identical_images",
+      "description": "重复图片（如每页 PDF 都有相同 logo）",
+      "severity": "medium",
+      "suggestion": "删除重复图片，保留唯一项",
+      "fix_method": "manual"
+    },
+    {
+      "id": "FMT_S03",
+      "name": "note_not_blockquote",
+      "description": "注意/提示段落未转为引用块",
+      "severity": "low",
+      "triggers": ["注意", "Note:", "Caution:", "Warning:", "备注"],
+      "suggestion": "将提示段落转为引用块（blockquote）格式",
+      "fix_method": "manual"
+    }
+  ]
+}
